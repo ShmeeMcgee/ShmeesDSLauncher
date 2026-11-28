@@ -1,0 +1,33 @@
+LastROMFolder = "../../Games/ROMs/NintendoDS"
+LimitFPS = true
+
+[Emu]
+ConsoleType = 0
+DirectBoot = true
+ExternalBIOSEnable = false
+
+[JIT]
+Enable = true
+
+[Instance0]
+SaveFilePath = "portable/saves"
+SavestatePath = "portable/states"
+CheatFilePath = "portable/cheats"
+
+[Instance0.Window0]
+Width = 384
+Height = 576
+
+[Instance0.Keyboard]
+A = 88
+B = 90
+X = 83
+Y = 65
+L = 81
+R = 87
+Up = 16777235
+Down = 16777237
+Left = 16777234
+Right = 16777236
+Start = 16777220
+Select = 16777219

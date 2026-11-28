@@ -1,0 +1,13 @@
+dist/
+work/
+*.nds
+*.dsi
+*.sav
+*.ml[0-9]
+*.bin
+*.rom
+*.nand
+*.db
+Windows/
+Games/
+favorites.txt
