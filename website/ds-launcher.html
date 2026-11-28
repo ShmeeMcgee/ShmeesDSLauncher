@@ -1,0 +1,153 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Shmee’s DS Launcher — Your DS games, one place to play</title><meta name="description" content="A simple Windows game library for your own Nintendo DS collection. One-click melonDS launching, local saves, cover art, and a desktop installer."><link rel="canonical" href="https://shmees.dev/ds-launcher.html"><link rel="icon" href="img/ds-launcher/ds-launcher-logo.png"><meta property="og:title" content="Shmee’s DS Launcher"><meta property="og:description" content="Your DS games. One place to play."><meta property="og:type" content="website"><meta property="og:url" content="https://shmees.dev/ds-launcher.html"><meta property="og:image" content="https://shmees.dev/img/ds-launcher/ds-launcher-logo.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"><style>
+:root{
+  /* Same Shmees theme as index.html (charcoal, Inter, S badge, icon rail).
+     This project page adds a restrained tactical layer: olive accents, a faint grid and corner brackets. */
+  --bg:#101418;
+  --bg-top:#141A20;
+  --panel:#181E24;
+  --panel-2:#222A32;
+  --line:#2C353E;
+  --text:#F2F5F7;
+  --dim:#9AA4AE;
+  --lime:#96E63C;
+  --on-lime:#101418;
+  --font:"Inter","Segoe UI",system-ui,-apple-system,sans-serif;
+  --rail:96px;
+  /* Tarkov Survival accents */
+  --olive:#A9B86E;
+  --olive-hi:#B3F26E;
+  --olive-dim:#5F6A3C;
+  --olive-wash:rgba(169,184,110,.09);
+  --olive-line:rgba(169,184,110,.28);
+  /* Roadmap status colours (always paired with a text label and a distinct shape) */
+  --done:#7FC25A;
+  --dev:#E8A93A;
+  --plan:#8A949E;
+  color-scheme:dark;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);font-optical-sizing:auto;font-size:17px;line-height:1.6}
+img{max-width:100%;display:block}
+a{color:inherit}
+p{margin:0}
+h1,h2,h3,h4{margin:0;font-weight:800;text-wrap:balance}
+:focus-visible{outline:2px solid var(--olive-hi);outline-offset:3px;border-radius:8px}
+.wrap{width:100%;max-width:1180px;margin:0 auto;padding-left:32px;padding-right:32px}
+@media (max-width:600px){.wrap{padding-left:18px;padding-right:18px}}
+.skip{position:absolute;left:16px;top:-60px;z-index:50;background:var(--lime);color:var(--on-lime);padding:10px 14px;border-radius:8px;font-weight:700;text-decoration:none}
+.skip:focus{top:12px}
+section[id]{scroll-margin-top:24px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--olive)}
+
+/* The S badge (same as index.html) */
+.badge{--s:56px;position:relative;display:block;flex:none;width:var(--s);height:var(--s);border-radius:calc(var(--s) * .19);background:#14181D;box-shadow:inset 0 0 0 max(2px, calc(var(--s) * .035)) var(--lime)}
+.badge-s{position:absolute;left:0;right:0;top:43%;transform:translateY(-50%);text-align:center;font-weight:900;font-size:calc(var(--s) * .62);line-height:1;color:var(--lime)}
+.badge-small .badge-s{top:50%;font-size:calc(var(--s) * .66)}
+
+/* Rail (desktop) / top bar (phone), same as index.html */
+.rail{position:fixed;inset:0 auto 0 0;z-index:20;width:var(--rail);display:flex;flex-direction:column;align-items:center;gap:22px;padding:20px 0;overflow-y:auto;background:var(--bg);border-right:1px solid var(--line)}
+.rail-brand{display:flex;align-items:center;gap:12px;text-decoration:none;border-radius:12px}
+.rail-brand .badge{--s:48px}
+.rail-name{display:none;font-weight:800;font-size:20px;letter-spacing:.06em}
+.rail-nav{flex:1}
+.rail-nav ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.rail-nav a{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;width:var(--rail);min-height:46px;padding:3px 0;color:var(--dim);text-decoration:none;font-size:12px;font-weight:600;letter-spacing:.02em;transition:color .15s}
+.rail-nav a svg{width:22px;height:22px}
+.rail-nav a:hover{color:var(--text)}
+.rail-nav a[aria-current="true"]{color:var(--lime)}
+.rail-nav a[aria-current="true"]::before{content:"";position:absolute;left:0;top:50%;width:3px;height:26px;transform:translateY(-50%);border-radius:0 3px 3px 0;background:var(--lime)}
+.rail-social{display:flex;flex-direction:column;gap:8px}
+.icon-btn{width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:10px;background:var(--panel);color:var(--text);text-decoration:none;cursor:pointer;transition:color .15s,box-shadow .15s}
+.icon-btn:hover{color:var(--olive-hi);box-shadow:inset 0 0 0 2px var(--olive)}
+.icon-btn svg{width:20px;height:20px}
+.page{margin-left:var(--rail)}
+@media (max-width:960px){
+  .rail{position:static;width:auto;flex-direction:row;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:12px 18px 6px;border-right:0;border-bottom:1px solid var(--line)}
+  .rail-brand .badge{--s:40px}
+  .rail-name{display:block}
+  .rail-social{flex-direction:row;margin-left:auto}
+  .rail-nav{order:3;flex:none;width:calc(100% + 36px);margin:0 -18px;overflow-x:auto}
+  .rail-nav ul{flex-direction:row;gap:2px;padding:0 10px}
+  .rail-nav a{flex-direction:row;width:auto;min-height:48px;padding:0 12px;font-size:15px;gap:8px}
+  .rail-nav a svg{width:18px;height:18px}
+  .rail-nav a[aria-current="true"]::before{left:12px;right:12px;top:auto;bottom:0;width:auto;height:3px;transform:none;border-radius:3px 3px 0 0}
+  .page{margin-left:0}
+}
+
+
+:root{--green-wash:rgba(150,230,60,.08)}
+.rail{overflow-x:hidden;scrollbar-width:none}.rail::-webkit-scrollbar{display:none}.wrap{max-width:1220px}.eyebrow{color:var(--lime);font-size:.8rem}.crumb{padding-top:28px;color:var(--dim);font-size:.88rem}.crumb a{text-decoration:none}.crumb span{margin:0 10px;color:var(--line)}
+.hero{position:relative;padding-bottom:76px;border-bottom:1px solid var(--line);overflow:hidden;background:radial-gradient(ellipse at 85% 30%,rgba(150,230,60,.07),transparent 57%)}
+.hero-grid{display:grid;grid-template-columns:1.02fr 1fr;gap:56px;align-items:center;padding-top:58px}.product-mark{display:flex;align-items:center;gap:15px;margin-bottom:28px}.product-mark img{width:68px;height:68px}.product-mark p{font-weight:700;font-size:.9rem}.product-mark small{display:block;color:var(--dim);font-weight:500;margin-top:4px}
+h1{font-size:clamp(2.7rem,4.7vw,4.5rem);line-height:1.02;letter-spacing:-.055em;margin:16px 0 24px}h1 em{font-style:normal;color:var(--lime)}.lede{font-size:1.08rem;line-height:1.7;color:var(--dim);max-width:43ch}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:12px 21px;border-radius:8px;text-decoration:none;font-size:.94rem;font-weight:750;border:1px solid var(--line)}.primary{background:var(--lime);border-color:var(--lime);color:var(--on-lime)}.primary:hover{background:#b0f15f}.secondary{background:var(--panel);color:var(--text)}.secondary:hover{border-color:var(--dim)}.fine{font-size:.86rem;color:var(--dim);margin-top:16px}.facts{display:flex;flex-wrap:wrap;gap:18px;color:var(--dim);font-size:.85rem;margin-top:28px}.facts span{padding-left:13px;border-left:2px solid var(--lime)}
+.preview{margin:0;min-width:0}.app-window{background:#0f141d;border:1px solid #39424a;border-radius:12px;overflow:hidden;box-shadow:0 28px 70px -30px #000}.window-bar{height:35px;background:#1d252d;display:flex;align-items:center;gap:8px;padding:0 12px;font-size:.7rem;color:#c4cbd1}.window-bar img{width:19px;height:19px}.window-buttons{margin-left:auto;color:#8b969f;letter-spacing:8px}.app-content{display:grid;grid-template-columns:98px 1fr;min-height:330px}.app-nav{background:#171e28;padding:22px 10px}.app-nav img{width:62px;margin:auto auto 22px}.app-nav span{display:block;font-size:.63rem;color:#a1acb8;padding:9px 7px;margin-bottom:4px}.app-nav .active{background:#2d4227;color:#e9f7dd;border-radius:4px}.app-grid{padding:22px 16px}.app-title{font-weight:750;font-size:.93rem;letter-spacing:-.02em}.app-sub{font-size:.65rem;color:#9aa7b7;margin:5px 0 18px}.fake-search{border:1px solid #3b4550;border-radius:4px;font-size:.65rem;padding:7px 9px;color:#8c9aa7;margin-bottom:18px}.demo-games{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.demo-game{background:#19212c;padding:7px;min-width:0}.demo-cover{height:115px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;background:linear-gradient(150deg,#2a4838,#11251d);border:1px solid #42634c}.demo-cover.blue{background:linear-gradient(150deg,#2e3d5b,#171b30);border-color:#495b81}.demo-cover.gold{background:linear-gradient(150deg,#5a4b2b,#2a2114);border-color:#897243}.demo-cover svg{width:44px;height:44px;color:#b4d59a}.demo-cover.blue svg{color:#b6c9ed}.demo-cover.gold svg{color:#dfce9b}.demo-cover b{font-size:.6rem;letter-spacing:.1em;color:#d0e1ca}.demo-name{display:block;margin:10px 0 5px;font-size:.65rem;font-weight:700}.demo-game small{font-size:.54rem;color:#9aa7b7;letter-spacing:.04em}.preview figcaption{font-size:.78rem;line-height:1.5;color:var(--dim);margin-top:14px}.preview-note{border-top:1px solid #2c353e;padding:11px 15px;font-size:.64rem;color:#a3acb6}
+.section{padding:82px 0;border-bottom:1px solid var(--line)}.section-head{max-width:660px;margin-bottom:35px}.section-head h2,.split h2{font-size:clamp(2rem,3vw,2.8rem);line-height:1.12;letter-spacing:-.04em;margin:13px 0 18px}.section-head p,.split p{color:var(--dim)}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}.step{border-top:2px solid var(--lime);padding-top:22px}.step h3{font-size:1.15rem;margin-bottom:10px}.step p{color:var(--dim);font-size:.98rem}.split{display:grid;grid-template-columns:1fr 1fr;gap:75px;align-items:start}.install-steps{list-style:none;margin:0;padding:0;counter-reset:install}.install-steps li{position:relative;padding:0 0 25px 49px;color:var(--dim);font-size:.95rem;counter-increment:install}.install-steps li:before{content:counter(install);position:absolute;left:0;top:0;width:29px;height:29px;display:grid;place-items:center;border:1px solid #52683b;border-radius:50%;color:var(--lime);font-weight:800}.install-steps strong{display:block;color:var(--text);margin-bottom:5px}.save-note{margin-top:26px;padding:22px;background:var(--green-wash);border-left:3px solid var(--lime);border-radius:0 8px 8px 0}.save-note strong{color:var(--text)}.save-note p{font-size:.94rem;margin-top:7px}.requirements{display:grid;grid-template-columns:1fr 1fr;gap:24px}.requirements article{padding:25px;border:1px solid var(--line);border-radius:9px;background:var(--panel)}.requirements h3{font-size:1rem;margin-bottom:14px}.requirements ul{padding-left:20px;margin:0;color:var(--dim);font-size:.95rem}.requirements li+li{margin-top:9px}details{padding:21px 0;border-bottom:1px solid var(--line)}summary{font-weight:700;cursor:pointer;min-height:28px}details p{padding-top:12px;max-width:74ch;color:var(--dim);font-size:.95rem}details a{color:var(--lime)}.download-panel{display:flex;align-items:center;justify-content:space-between;gap:30px;padding:34px;background:var(--panel);border:1px solid var(--line);border-radius:12px}.download-panel h2{font-size:1.7rem;letter-spacing:-.03em}.download-panel p{color:var(--dim);font-size:.95rem;margin-top:8px}.footer{display:flex;justify-content:space-between;gap:25px;padding-top:32px;padding-bottom:40px;color:var(--dim);font-size:.85rem}.footer a{color:var(--text);text-decoration:none}.preview-banner{padding:9px 18px;text-align:center;background:#26351d;color:#c2e4a1;font-size:.83rem;border-bottom:1px solid #445638}
+@media(min-width:1450px){.demo-cover{height:145px}.app-content{min-height:355px}}@media(max-width:1180px){.hero-grid{gap:30px}.demo-games{grid-template-columns:repeat(2,1fr)}.demo-game:last-child{display:none}.app-content{grid-template-columns:85px 1fr}}@media(max-width:960px){.hero-grid{grid-template-columns:1fr;gap:40px}.hero-grid>div{max-width:720px}.hero{padding-bottom:50px}.preview{max-width:660px}.demo-games{grid-template-columns:repeat(3,1fr)}.demo-game:last-child{display:block}.demo-cover{height:145px}.split{gap:35px}.section{padding:60px 0}}@media(max-width:620px){.hero-grid{padding-top:35px}.product-mark{margin-bottom:20px}.steps,.split,.requirements{grid-template-columns:1fr;gap:28px}.app-content{grid-template-columns:70px 1fr}.app-nav{padding-left:6px;padding-right:6px}.app-nav img{width:48px}.app-nav span{font-size:.57rem}.app-grid{padding:16px 10px}.demo-games{gap:6px}.demo-cover{height:98px}.demo-cover svg{width:32px;height:32px}.demo-cover b{font-size:.48rem}.demo-name{font-size:.55rem}.demo-game{padding:5px}.app-title{font-size:.8rem}.app-sub{font-size:.56rem}.app-content{min-height:285px}.download-panel{display:block;padding:24px}.download-panel .btn{margin-top:23px;width:100%}.footer{display:block}.footer p+p{margin-top:12px}.fine{font-size:.82rem}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style></head><body><a class="skip" href="#content">Skip to content</a><header class="rail">
+  <a class="rail-brand" href="https://shmees.dev/index.html" aria-label="Shmees, home page">
+    <span class="badge badge-small" aria-hidden="true"><span class="badge-s">S</span></span>
+    <span class="rail-name" aria-hidden="true">SHMEES</span>
+  </a>
+  <nav class="rail-nav" aria-label="Main">
+    <ul>
+      <li><a href="https://shmees.dev/index.html#home">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10.5 12 3.5l8.5 7"/><path d="M5.5 9v11h13V9"/><path d="M10 20v-6h4v6"/></svg>
+        <span>Home</span></a></li>
+      <li><a href="https://shmees.dev/index.html#media">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M7.5 4v16M16.5 4v16M3 9.5h4.5M3 14.5h4.5M16.5 9.5H21M16.5 14.5H21"/></svg>
+        <span>Media</span></a></li>
+      <li><a href="https://shmees.dev/index.html#games">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><path d="M12 2v4.5M12 17.5V22M2 12h4.5M17.5 12H22"/></svg>
+        <span>Games</span></a></li>
+      <li><a href="https://shmees.dev/index.html#tools" aria-current="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0 5 5L21 12.6 12.6 21a2.1 2.1 0 0 1-3-3L18 9.7"/><path d="M14.7 6.3 9.4 1.9 6 5.3l4.4 5.3"/><path d="M3 21l6.6-6.6"/></svg>
+        <span>Tools</span></a></li>
+      <li><a href="https://shmees.dev/index.html#mods">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 8.5 4.5L12 12 3.5 7.5z"/><path d="m3.5 12 8.5 4.5 8.5-4.5"/><path d="m3.5 16.5 8.5 4.5 8.5-4.5"/></svg>
+        <span>Mods</span></a></li>
+      <li><a href="https://shmees.dev/index.html#maps">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 6.5 5.5-2.5 6 2.5 5.5-2.5v13.5L15 20l-6-2.5-5.5 2.5z"/><path d="M9 4v13.5M15 6.5V20"/></svg>
+        <span>Maps</span></a></li>
+      <li><a href="https://shmees.dev/index.html#dev">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><circle cx="8.5" cy="9.5" r="1.8"/><path d="m21 15.5-5-5-9.5 9"/></svg>
+        <span>Dev</span></a></li>
+      <li><a href="https://shmees.dev/index.html#videos">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="M10 9.3v5.4l4.6-2.7z" fill="currentColor"/></svg>
+        <span>Videos</span></a></li>
+      <li><a href="https://shmees.dev/index.html#codes">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12.6V4.5a1 1 0 0 1 1-1h8.1l8 8a1.4 1.4 0 0 1 0 2l-7.1 7.1a1.4 1.4 0 0 1-2 0z"/><circle cx="8.5" cy="8.5" r="1.6"/></svg>
+        <span>Codes</span></a></li>
+      <li><a href="https://shmees.dev/index.html#links">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13.5a4.5 4.5 0 0 0 6.4.4l3-3a4.5 4.5 0 0 0-6.4-6.4l-1.2 1.2"/><path d="M14 10.5a4.5 4.5 0 0 0-6.4-.4l-3 3a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2"/></svg>
+        <span>Links</span></a></li>
+      <li><a href="https://shmees.dev/index.html#about">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/></svg>
+        <span>About</span></a></li>
+    </ul>
+  </nav>
+  <div class="rail-social">
+    <a class="icon-btn" href="https://www.youtube.com/@Shmees14" aria-label="Shmees on YouTube">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="M10 9.3v5.4l4.6-2.7z" fill="currentColor"/></svg>
+    </a>
+    <a class="icon-btn" href="https://github.com/ShmeeMcgee" aria-label="Shmees on GitHub">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5A11.5 11.5 0 0 0 8.36 22.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+    </a>
+  </div>
+</header>
+<main id="content" class="page">
+
+<section class="hero"><div class="wrap crumb"><a href="https://shmees.dev/">Shmees</a><span>/</span><a href="https://shmees.dev/index.html#tools">Tools</a><span>/</span>DS Launcher</div>
+<div class="wrap hero-grid"><div><div class="product-mark"><img src="img/ds-launcher/ds-launcher-logo.png" alt="Shmees DS Launcher logo" width="68" height="68"><p>SHMEE’S DS LAUNCHER<small>A little more play. A lot less setup.</small></p></div><p class="eyebrow">Your collection, made simple</p><h1>Your DS games.<br><em>One place to play.</em></h1><p class="lede">A clean Windows library for your own Nintendo DS games. Choose a cover, open it in melonDS, and keep your progress with your collection.</p><div class="actions"><a class="btn primary" href="https://github.com/ShmeeMcgee/ShmeesDSLauncher/releases/latest/download/ShmeesDSLauncher-Windows-x64.zip">Download for Windows</a><a class="btn secondary" href="https://github.com/ShmeeMcgee/ShmeesDSLauncher">View on GitHub</a></div><p class="fine">Windows 10 / 11 · 64-bit · Free download<br>No games, Nintendo system dumps, or personal saves included.</p><div class="facts"><span>One-click play</span><span>Local saves</span><span>Portable or installed</span></div></div>
+<figure class="preview"><div class="app-window"><div class="window-bar"><img src="img/ds-launcher/ds-launcher-logo.png" alt="" width="19" height="19">Shmee’s DS Launcher<span class="window-buttons" aria-hidden="true">− □ ×</span></div><div class="app-content"><div class="app-nav" aria-hidden="true"><img src="img/ds-launcher/ds-launcher-logo.png" alt="" width="62" height="62"><span class="active">All games</span><span>Favorites</span><span>Refresh library</span><span>Open saves</span></div><div class="app-grid"><p class="app-title">Pick your next adventure.</p><p class="app-sub">Your games. Your covers. Ready to play.</p><div class="fake-search" aria-hidden="true">Search your collection…</div><div class="demo-games"><div class="demo-game"><div class="demo-cover"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="12" y="3" width="24" height="42" rx="5"/><rect x="16" y="8" width="16" height="12" rx="1"/><rect x="16" y="27" width="16" height="12" rx="1"/></svg><b>ADVENTURE</b></div><span class="demo-name">Your next adventure</span><small>NINTENDO DS</small></div><div class="demo-game"><div class="demo-cover blue"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="12" y="3" width="24" height="42" rx="5"/><rect x="16" y="8" width="16" height="12" rx="1"/><rect x="16" y="27" width="16" height="12" rx="1"/></svg><b>PUZZLE</b></div><span class="demo-name">A favorite puzzle</span><small>NINTENDO DS</small></div><div class="demo-game"><div class="demo-cover gold"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="12" y="3" width="24" height="42" rx="5"/><rect x="16" y="8" width="16" height="12" rx="1"/><rect x="16" y="27" width="16" height="12" rx="1"/></svg><b>RACING</b></div><span class="demo-name">One more race</span><small>NINTENDO DS</small></div></div></div></div><div class="preview-note">Click a cover to play · Save normally inside your game</div></div><figcaption>Illustrative library preview. Add your own games and cover images; sample cards are not included games.</figcaption></figure></div></section>
+<section class="section"><div class="wrap"><div class="section-head"><p class="eyebrow">Less navigating. More playing.</p><h2>Built for the person<br>who just wants to play.</h2><p>No opening folders for every game. No command lines. Just a familiar desktop icon and a library that’s easy to browse.</p></div><div class="steps"><article class="step"><h3>See your collection</h3><p>Browse local cover art, search by title, or filter by series. Mark favorites to keep them close.</p></article><article class="step"><h3>Click and play</h3><p>Choose a cover to launch the right game in melonDS. Close the game window to return to your library.</p></article><article class="step"><h3>Keep your progress</h3><p>Use each game’s normal Save option. Save files live with your collection, ready for your next session.</p></article></div></div></section>
+<section class="section" id="setup"><div class="wrap split"><div><p class="eyebrow">From download to desktop</p><h2>A few simple steps.<br>Then it’s game time.</h2><p>The Windows ZIP includes the launcher, installer, and a portable copy of melonDS. You supply the games.</p><div class="save-note"><strong>Taking it to another computer?</strong><p>The installer copies your prepared collection and existing saves to its hard drive, then creates a desktop shortcut. Once installation is complete and the USB apps are closed, you can safely remove the USB.</p></div></div><ol class="install-steps"><li><strong>Download and extract</strong>Extract the entire ZIP into a folder. Keep its Windows and Games folders together.</li><li><strong>Add your games</strong>Open the launcher, choose Open games folder, and copy your own .nds files there. Click Refresh library. Cover PNGs can be added using the matching game filename.</li><li><strong>Make it a desktop app</strong>Run Install Shmees DS Launcher.exe. Choose a new empty folder on the PC and let it create your desktop shortcut.</li><li><strong>Pick a game</strong>Open the desktop icon and click a cover. Your games and new saves now live on that PC.</li></ol></div></section>
+<section class="section"><div class="wrap"><div class="section-head"><p class="eyebrow">Before you play</p><h2>Windows ready.<br>Your games required.</h2></div><div class="requirements"><article><h3>What you need</h3><ul><li>Windows 10 or Windows 11, 64-bit</li><li>.NET Framework 4.x, normally included with Windows</li><li>Enough storage for your collection and saves</li><li>Your own Nintendo DS .nds game files</li></ul></article><article><h3>What’s included</h3><ul><li>Shmee’s DS Launcher and HDD installer</li><li>Official melonDS 1.1 Windows emulator</li><li>Standard DS mode with its built-in BIOS replacement</li><li>Local favorites, save folders, and keyboard controls</li></ul></article></div></div></section>
+<section class="section"><div class="wrap"><div class="section-head"><p class="eyebrow">The useful details</p><h2>Questions before your next game?</h2></div><details><summary>Are any games included?</summary><p>No. The public download does not include ROMs, Nintendo system dumps, saves, or a private box-art collection. Add your own game files and cover images.</p></details><details><summary>Where does it save?</summary><p>Use the Save option inside your game. The installed collection keeps its files in Windows/melonDS/portable/saves inside the install folder. Choose Open saves in the launcher to find them. The USB and HDD copies have separate progress after installation.</p></details><details><summary>Does it work without the internet?</summary><p>The launcher, local artwork, and locally stored games work offline after setup. Downloading the ZIP requires a connection. Individual games and multiplayer features have their own compatibility limits.</p></details><details><summary>Can I use a controller or touch screen?</summary><p>Set up a controller in melonDS under Config, then Input and hotkeys. With a mouse, click the lower DS screen for touch input. The launcher’s Controls button shows the default keyboard layout.</p></details><details><summary>What about DSi games?</summary><p>The supplied configuration is for regular Nintendo DS mode. melonDS supports DSi mode with your own additional DSi system dumps and configuration; that is not set up in this download.</p></details><details><summary>Who makes the emulator?</summary><p>The launcher is by Shmees. Emulation is provided by the independent <a href="https://github.com/melonDS-emu/melonDS">melonDS project</a>, distributed under its GPL license. Compatibility and performance depend on the game and your PC.</p></details></div></section>
+<section class="section"><div class="wrap"><div class="download-panel"><div><h2>Your next game is a click away.</h2><p>Get the latest Windows ZIP from GitHub Releases.</p></div><a class="btn primary" href="https://github.com/ShmeeMcgee/ShmeesDSLauncher/releases/latest/download/ShmeesDSLauncher-Windows-x64.zip">Download DS Launcher</a></div></div></section>
+<footer class="wrap footer"><p>Made by <a href="https://shmees.dev/">Shmees</a>. Built around melonDS.</p><p><a href="https://github.com/ShmeeMcgee/ShmeesDSLauncher">Source code</a> · <a href="https://github.com/ShmeeMcgee/ShmeesDSLauncher/releases">Releases</a> · <a href="https://shmees.dev/">Back to Shmees</a></p></footer></main>
+</body></html>
