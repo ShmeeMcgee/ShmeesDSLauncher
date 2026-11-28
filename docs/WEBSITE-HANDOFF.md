@@ -1,14 +1,12 @@
-# Website handoff
+# DS Launcher website
 
-Product: Shmee's DS Launcher, a Windows desktop Nintendo DS game library using melonDS.
+Published November 28, 2026: https://shmees.dev/ds-launcher.html
 
-The planned website addition is a download page for a Windows ZIP/release, with the Shmees logo, screenshots, short setup instructions, system requirements, source-repository link, and release notes. It is a Windows download; this version does not run Nintendo DS games in the browser.
+- `website/ds-launcher.html` is the public page source.
+- `website/homepage-card.html` is the matching Tools card for the existing Shmees homepage.
+- Deploy `assets/DSLauncherLogo.png` as `img/ds-launcher/ds-launcher-logo.png` on the site.
+- Downloads use GitHub Releases `latest/download/ShmeesDSLauncher-Windows-x64.zip`.
+- Preview locally first. The illustrative library uses generic cards; it is not a capture of the private game collection.
+- Preserve the existing homepage and add the Tools card once, incrementing its count.
 
-The public download should contain the launcher and optional verified official melonDS bundle, licenses, and empty game/save folders. Keep the private collection of 32 supplied ROMs, Nintendo dumps, and personal saves out of the website and GitHub artifacts. Do not package the private cover collection as launcher-owned artwork.
-
-Installation copy: Download and extract the complete ZIP, add your own games, and run Install Shmees DS Launcher.exe. Once installed, open the desktop icon and click a cover to play. Saves remain in the installed folder.
-
-Website: https://shmees.dev/ds-launcher.html
-Source: https://github.com/ShmeeMcgee/ShmeesDSLauncher
-Download: GitHub Releases, ShmeesDSLauncher-Windows-x64.zip
-The website is local-only pending user review. No website changes have been published.
+The initial publication was checked at desktop and 390-pixel phone sizes. All page images loaded, the phone page had no horizontal document overflow, and the published HTML/logo matched staged SHA-256 hashes. The published release ZIP was downloaded and matched the clean local package. No ROMs, Nintendo dumps, private box art or personal save data were published.

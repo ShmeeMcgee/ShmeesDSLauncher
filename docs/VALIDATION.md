@@ -14,3 +14,5 @@
 This is not a completed-game compatibility audit or a new in-game save/reload round-trip for every title. Installer testing used an isolated one-ROM payload; the real private USB still contains all 32 games. The friend’s own PC still needs its first launch test.
 
 `tests/TestInstall.cs` is an integration harness for the public CopyPackage and ValidateTarget methods. Supply a prepared source directory and a new empty destination as arguments; it verifies copying and rejection of an existing destination. Do not include private test ROMs or saves in Git.
+
+Website/release publication on November 28, 2026: clean ZIP inventory audited, published ZIP downloaded and SHA-256 matched; dedicated page and homepage card checked locally, phone width 390px had no horizontal document overflow; deployed page, homepage and logo matched canonical staged bytes over live HTTPS.

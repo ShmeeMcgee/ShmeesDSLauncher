@@ -1,6 +1,6 @@
 # Shmee's DS Launcher
 
-[Download for Windows](https://github.com/ShmeeMcgee/ShmeesDSLauncher/releases/latest/download/ShmeesDSLauncher-Windows-x64.zip) · [Releases](https://github.com/ShmeeMcgee/ShmeesDSLauncher/releases)
+[Website](https://shmees.dev/ds-launcher.html) · [Download for Windows](https://github.com/ShmeeMcgee/ShmeesDSLauncher/releases/latest/download/ShmeesDSLauncher-Windows-x64.zip) · [Releases](https://github.com/ShmeeMcgee/ShmeesDSLauncher/releases)
 
 ![DS Launcher logo](assets/DSLauncherLogo.png)
 
@@ -48,4 +48,4 @@ melonDS is a separate GPL-3.0-or-later project: https://github.com/melonDS-emu/m
 
 Cover-art source used for the private local library: https://github.com/libretro-thumbnails/Nintendo_-_Nintendo_DS . Game artwork belongs to the relevant rights holders and is not part of the launcher source distribution. The source package contains the user-provided Shmees branding.
 
-See `docs/VALIDATION.md` for testing and `docs/WEBSITE-HANDOFF.md` for the future website download.
+See `docs/VALIDATION.md` for testing and `docs/WEBSITE-HANDOFF.md` for the website source and deployment layout.
